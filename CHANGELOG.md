@@ -1922,6 +1922,13 @@ Each entry follows the format: `- <change-name>: <summary>`.
   (Spec: specs/038-merge-shipped-reviewers-into-matrix/spec.md)
 
 ### Fixed
+- stealth-subtool-gitignore: `uf init --stealth` now leaves an
+  existing untracked `.gitignore` as it was. `dewey init` appends
+  its `.uf/dewey/` paths to the `.gitignore` where it runs; stealth
+  already restored a tracked one, but kept the edit in a file the
+  user had not committed yet. Dewey still initializes, and its
+  paths stay hidden through `.git/info/exclude`. Of the sub-tools,
+  only dewey writes outside the excluded scaffold paths.
 - script-lint-test-advisories: `fixStockScripts` tests now cover its
   error returns (bad glob, unreadable and unwritable scripts) and the
   skip of symlinks and directories, and `TestIsSpeckitScript` is

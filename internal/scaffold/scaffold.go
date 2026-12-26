@@ -434,12 +434,16 @@ func Run(opts Options) (*Result, error) {
 		warnStaleStealthExclusion(&opts)
 	}
 
-	// Stealth mode snapshots every tracked file before sub-tool
-	// delegation so that any mutation a sub-tool makes can be reverted.
+	// Stealth mode snapshots every tracked file, and an untracked root
+	// .gitignore, before sub-tool delegation so that any mutation a
+	// sub-tool makes can be reverted.
 	if opts.Stealth {
 		snap, snapErr := snapshotTrackedFiles(&opts)
 		if snapErr != nil {
 			return result, fmt.Errorf("snapshot tracked files: %w", snapErr)
+		}
+		if giErr := snapshotUntrackedGitignore(&opts, snap); giErr != nil {
+			return result, fmt.Errorf("snapshot untracked .gitignore: %w", giErr)
 		}
 		stealth.snapshot = snap
 		stealth.didSnapshot = true
