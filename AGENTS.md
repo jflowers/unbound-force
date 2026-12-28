@@ -55,7 +55,7 @@ make lint-instructions
 # Offline check of the council eval scenarios (no model calls)
 make eval-scenarios
 
-# Council finding outcomes from fleet checkouts (needs gh; read-only)
+# Review finding outcomes from fleet checkouts (needs gh; read-only)
 make eval-field FIELD_DIRS="<checkouts or folders holding them>"
 make eval-field-test   # offline tests of that tool
 
@@ -249,7 +249,10 @@ imported externally.
   and feedback-triage artifacts under `FIELD_DIRS`, labels each
   finding's real-world outcome (fixed in the PR, fixed later,
   declined, open, acknowledged, untriaged, unmatched) and writes
-  `.uf/field/dataset.jsonl` and `report.md` (gitignored). It keeps
+  `.uf/field/dataset.jsonl` and `report.md` (gitignored). A triage
+  with no council dispatch for its PR adds `source: "triage"` rows
+  under the reviewer each item names (review bots, people),
+  reported apart and marked `(triage only)`. It keeps
   dispatch artifacts whose only schema errors are in run model
   fields (#1713). A failed issue lookup labels that
   issue's findings `lookup-failed` (reason in `lookup_error`)
